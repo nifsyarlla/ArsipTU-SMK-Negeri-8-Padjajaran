@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indeks ArsipTU — Tata Usaha SMK Negeri 8 Padjajaran</title>
+  <meta
+    name="description"
+    content="Indeks resmi Buku Agenda, Klasifikasi JRA, Panduan Unit Pengolah, dan daftar tautan contoh berkas ArsipTU SMK Negeri 8 Padjajaran."
+  />
+  <link
+    rel="icon"
+    type="image/jpeg"
+    href="/assets/aistudio/8fcc4483-65b0-4587-970e-6edcd068f41b_69f785e0.jpeg"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy: #0B1B33;
+      --navy-mid: #10233D;
+      --blue: #1E3A5F;
+      --blue-hover: #172E4D;
+      --soft-blue: #EAF2FC;
+      --soft-blue-tint: #F4F8FE;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --emerald: #047857;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 2px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #BFDBFE;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .btn-amber {
+      background: #D97706;
+      border-color: #D97706;
+      color: #0B1B33;
+    }
+
+    .btn-amber:hover { background: #F59E0B; }
+
+    .btn-outline-dark {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--blue);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--soft-blue);
+      border-color: #93C5FD;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 28px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 8px 24px rgba(11, 27, 51, 0.12);
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FCD34D;
+      margin: 0 0 6px;
+    }
+
+    .hero-copy h2 {
+      margin: 0 0 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #DBEAFE;
+      line-height: 1.6;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 10px;
+      min-width: 260px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #BFDBFE;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .quick-link-card {
+      display: block;
+      background: var(--soft-blue);
+      border: 1px solid #C6DAF5;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quick-link-card:hover {
+      background: #DFECFC;
+      border-color: #93C5FD;
+    }
+
+    .quick-link-card strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13.5px;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+
+    .quick-link-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      padding: 14px 22px;
+      background: var(--soft-blue-tint);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .filter-bar input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .filter-bar input:focus,
+    .filter-bar select:focus {
+      border-color: var(--blue);
+    }
+
+    .filter-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tbody tr:hover { background: #F8FBFF; }
+    tbody tr.is-hidden { display: none; }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc-subject {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .doc-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .status-text {
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .st-pending { color: var(--amber); }
+    .st-process { color: #1D4ED8; }
+    .st-done { color: var(--emerald); }
+    .st-permanent { color: var(--blue); }
+
+    .empty-row {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty-row.is-visible { display: table-row; }
+
+    .unit-grid {
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .unit-item {
+      border: 1px solid var(--border-soft);
+      background: #FAFCFF;
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .unit-item h4 {
+      margin: 0 0 4px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .unit-item p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .info-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .container { padding: 0; max-width: none; gap: 16px; }
+      .hero-card { background: #10233D !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+      .card { box-shadow: none; border-color: #CBD5E1; break-inside: avoid; }
+      table { min-width: 0; font-size: 11px; }
+      thead th, tbody td { padding: 7px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img
+          class="brand-logo"
+          src="/assets/aistudio/8fcc4483-65b0-4587-970e-6edcd068f41b_69f785e0.jpeg"
+          alt="Logo ArsipTU SMK Negeri 8 Padjajaran"
+        />
+        <div>
+          <h1>Indeks ArsipTU</h1>
+          <p>Tata Usaha · SMK Negeri 8 Padjajaran (NPSN: 20219188)</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="Navigasi indeks">
+        <a href="#daftar-arsip" class="btn">Daftar Arsip</a>
+        <a href="#klasifikasi-jra" class="btn">Klasifikasi JRA</a>
+        <a href="#panduan-unit" class="btn">Panduan Unit</a>
+        <a href="/contoh-berkas.html" class="btn">Contoh Berkas HTML</a>
+        <button type="button" class="btn btn-amber" onclick="window.print()">Cetak / PDF</button>
+        <a href="/" class="btn">Buka Aplikasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Summary -->
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Indeks Administrasi Dual-Arsip (Hard File &amp; Soft File)</p>
+        <h2>SMK Negeri 8 Padjajaran</h2>
+        <p>
+          Halaman indeks HTML mandiri ini merangkum seluruh daftar contoh arsip Tata Usaha,
+          kode klasifikasi Jadwal Retensi Arsip (JRA), serta panduan penyaluran surat ke setiap
+          unit pengolah internal. Gunakan kotak pencarian di bawah untuk menelusuri dokumen
+          atau langsung membuka pratinjau surat resminya.
+        </p>
+      </div>
+      <div class="stats-row" aria-label="Ringkasan indeks arsip">
+        <div class="stat-box">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Berkas Contoh Terindeks</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">6</div>
+          <div class="stat-label">Kode Klasifikasi JRA</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Unit Pengolah Internal</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">PDF/HTML</div>
+          <div class="stat-label">Siap Pratinjau &amp; Cetak</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Portal Links -->
+    <section class="quick-links no-print" aria-label="Tautan cepat sistem">
+      <a href="/" class="quick-link-card">
+        <strong>1. Aplikasi Utama ArsipTU</strong>
+        <span>Masuk dengan Email atau Google untuk mengelola arsip cloud, disposisi, notifikasi, dan scan surat fisik.</span>
+      </a>
+      <a href="/contoh-berkas.html" class="quick-link-card">
+        <strong>2. Kumpulan 8 Surat Resmi (HTML)</strong>
+        <span>Lihat bentuk utuh Surat Masuk, SK Kepala Sekolah, SPJ BOS, Surat Keluar, BAST Sarpras, hingga Sertifikat Akreditasi.</span>
+      </a>
+      <a href="#klasifikasi-jra" class="quick-link-card">
+        <strong>3. Indeks Klasifikasi &amp; Retensi (JRA)</strong>
+        <span>Daftar kode 005 s.d. 900 beserta masa simpan aktif, inaktif, dan nasib akhir arsip sekolah.</span>
+      </a>
+      <a href="#panduan-unit" class="quick-link-card">
+        <strong>4. Panduan Tujuan Unit Pengolah</strong>
+        <span>Penjelasan jenis surat yang seharusnya diteruskan ke Kesiswaan, Sarpras, Bendahara BOS, Kurikulum, dan lainnya.</span>
+      </a>
+    </section>
+
+    <!-- Archive Index Table -->
+    <section id="daftar-arsip" class="card">
+      <div class="card-header">
+        <div>
+          <h3>Indeks Buku Agenda &amp; Daftar Arsip Dokumen</h3>
+          <p>Menampilkan pasangan lokasi fisik (Hard File) dan berkas digital (Soft File) dari 8 contoh arsip Tata Usaha.</p>
+        </div>
+        <span id="visible-count" class="filter-count">Menampilkan 8 dari 8 arsip</span>
+      </div>
+
+      <div class="filter-bar no-print">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Cari nomor agenda, nomor surat, perihal, pengirim, atau lokasi lemari..."
+          aria-label="Cari arsip"
+        />
+        <select id="category-filter" aria-label="Filter jenis arsip">
+          <option value="all">Semua Jenis Arsip</option>
+          <option value="Surat Masuk">Surat Masuk</option>
+          <option value="Surat Keluar">Surat Keluar</option>
+          <option value="SK & Kepegawaian">SK &amp; Kepegawaian</option>
+          <option value="Keuangan & BOS">Keuangan &amp; BOS</option>
+          <option value="Kesiswaan & Ijazah">Kesiswaan &amp; Ijazah</option>
+          <option value="Sarana & Inventaris">Sarana &amp; Inventaris</option>
+        </select>
+        <select id="unit-filter" aria-label="Filter unit pengolah">
+          <option value="all">Semua Unit Tujuan</option>
+          <option value="Tata Usaha Umum">Tata Usaha Umum</option>
+          <option value="Wakil Kepala Kurikulum">Wakil Kepala Kurikulum</option>
+          <option value="Wakil Kepala Kesiswaan">Wakil Kepala Kesiswaan</option>
+          <option value="Wakil Kepala Sarpras">Wakil Kepala Sarpras</option>
+          <option value="Bendahara BOS & Komite">Bendahara BOS &amp; Komite</option>
+          <option value="Kepegawaian & GTK">Kepegawaian &amp; GTK</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table id="archive-table">
+          <thead>
+            <tr>
+              <th>No. Agenda / Surat</th>
+              <th>Jenis / JRA</th>
+              <th>Perihal &amp; Asal / Tujuan</th>
+              <th>Unit Tujuan</th>
+              <th>Hard File &amp; Soft File</th>
+              <th>Status</th>
+              <th class="no-print">Pratinjau</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-category="Surat Masuk" data-unit="Wakil Kepala Kurikulum">
+              <td>
+                <div class="mono"><strong>AGD/2026/0142</strong></div>
+                <div class="mono doc-sub">421.3/1184/DISDIK/2026</div>
+                <div class="doc-sub">9 Des 2026</div>
+              </td>
+              <td>
+                <div><strong>Surat Masuk</strong></div>
+                <div class="doc-sub">Kode 421 · 5 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Petunjuk Teknis Verifikasi Data Peserta ANBK &amp; Sinkronisasi Dapodik 2026/2027</div>
+                <div class="doc-sub">Dari: Dinas Pendidikan Provinsi Jawa Barat · Sifat: Segera</div>
+              </td>
+              <td>Wakil Kepala Kurikulum</td>
+              <td>
+                <div>Lemari A · Rak 1 · Map Odner 02</div>
+                <div class="mono doc-sub">agd-2026-0142-surat-masuk-juknis-an-dapodik.pdf</div>
+              </td>
+              <td><span class="status-text st-pending">Menunggu Disposisi</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-1" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="SK & Kepegawaian" data-unit="Kepegawaian & GTK">
+              <td>
+                <div class="mono"><strong>AGD/2026/0141</strong></div>
+                <div class="mono doc-sub">800/087/SMKN8/XII/2026</div>
+                <div class="doc-sub">6 Des 2026</div>
+              </td>
+              <td>
+                <div><strong>SK &amp; Kepegawaian</strong></div>
+                <div class="doc-sub">Kode 800 · 15 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Surat Keputusan Kepala Sekolah tentang Pembagian Tugas Mengajar Guru TA 2026/2027</div>
+                <div class="doc-sub">Dari: Kepala SMK Negeri 8 Padjajaran · Sifat: Penting</div>
+              </td>
+              <td>Kepegawaian &amp; GTK</td>
+              <td>
+                <div>Brankas Arsip Vital · Laci 2 · Folder SK-2026</div>
+                <div class="mono doc-sub">agd-2026-0141-sk-pembagian-tugas-mengajar.pdf</div>
+              </td>
+              <td><span class="status-text st-permanent">Terarsip Permanen</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-2" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="Keuangan & BOS" data-unit="Bendahara BOS & Komite">
+              <td>
+                <div class="mono"><strong>AGD/2026/0140</strong></div>
+                <div class="mono doc-sub">900/214/BOS-TW4/2026</div>
+                <div class="doc-sub">4 Des 2026</div>
+              </td>
+              <td>
+                <div><strong>Keuangan &amp; BOS</strong></div>
+                <div class="doc-sub">Kode 900 · 10 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Laporan Pertanggungjawaban (SPJ) Realisasi Dana BOSP Reguler Triwulan IV TA 2026</div>
+                <div class="doc-sub">Kepada: Tim Manajemen BOSP Provinsi Jawa Barat · Sifat: Penting</div>
+              </td>
+              <td>Bendahara BOS &amp; Komite</td>
+              <td>
+                <div>Lemari C · Rak 3 · Odner BOSP-2026</div>
+                <div class="mono doc-sub">agd-2026-0140-spj-dana-bosp-tw4-2026.pdf</div>
+              </td>
+              <td><span class="status-text st-process">Dalam Proses</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-3" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="Surat Keluar" data-unit="Wakil Kepala Kesiswaan">
+              <td>
+                <div class="mono"><strong>AGD/2026/0139</strong></div>
+                <div class="mono doc-sub">421.5/063/SMKN8/XII/2026</div>
+                <div class="doc-sub">2 Des 2026</div>
+              </td>
+              <td>
+                <div><strong>Surat Keluar</strong></div>
+                <div class="doc-sub">Kode 421 · 10 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Surat Keterangan Pindah Sekolah (Mutasi Keluar) a.n. Muhammad Fajar Pratama Kelas XI TKJ-2</div>
+                <div class="doc-sub">Tujuan: Kepala SMK Negeri 2 Kota Bandung · Sifat: Biasa</div>
+              </td>
+              <td>Wakil Kepala Kesiswaan</td>
+              <td>
+                <div>Lemari B · Rak 1 · Map Mutasi 2026</div>
+                <div class="mono doc-sub">agd-2026-0139-surat-keluar-mutasi-siswa.pdf</div>
+              </td>
+              <td><span class="status-text st-done">Selesai</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-4" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="Sarana & Inventaris" data-unit="Wakil Kepala Sarpras">
+              <td>
+                <div class="mono"><strong>AGD/2026/0138</strong></div>
+                <div class="mono doc-sub">020/049/BAST-SARPRAS/2026</div>
+                <div class="doc-sub">29 Nov 2026</div>
+              </td>
+              <td>
+                <div><strong>Sarana &amp; Inventaris</strong></div>
+                <div class="doc-sub">Kode 020 · 10 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Berita Acara Serah Terima (BAST) Pengadaan 20 Unit PC Workstation &amp; Jaringan Lab Praktik TKJ</div>
+                <div class="doc-sub">Penyedia: CV Mitra Teknologi Edukasi · Sifat: Penting</div>
+              </td>
+              <td>Wakil Kepala Sarpras</td>
+              <td>
+                <div>Lemari D · Rak 2 · Map Aset &amp; KIB</div>
+                <div class="mono doc-sub">agd-2026-0138-bast-komputer-lab-tik.pdf</div>
+              </td>
+              <td><span class="status-text st-permanent">Terarsip Permanen</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-5" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="Kesiswaan & Ijazah" data-unit="Wakil Kepala Kesiswaan">
+              <td>
+                <div class="mono"><strong>AGD/2026/0137</strong></div>
+                <div class="mono doc-sub">421.7/512/KCD-WIL4/XI/2026</div>
+                <div class="doc-sub">26 Nov 2026</div>
+              </td>
+              <td>
+                <div><strong>Kesiswaan &amp; Ijazah</strong></div>
+                <div class="doc-sub">Kode 421 · 5 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Undangan Seleksi &amp; Pengiriman Delegasi Lomba Kompetensi Siswa (LKS) SMK Tingkat Provinsi</div>
+                <div class="doc-sub">Dari: Cabang Dinas Pendidikan Wilayah IV · Sifat: Segera</div>
+              </td>
+              <td>Wakil Kepala Kesiswaan</td>
+              <td>
+                <div>Lemari B · Rak 2 · Map Lomba &amp; Prestasi</div>
+                <div class="mono doc-sub">agd-2026-0137-undangan-lks-kesiswaan.pdf</div>
+              </td>
+              <td><span class="status-text st-process">Dalam Proses</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-6" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="Kesiswaan & Ijazah" data-unit="Tata Usaha Umum">
+              <td>
+                <div class="mono"><strong>AGD/2026/0136</strong></div>
+                <div class="mono doc-sub">420/012/BAN-SM/X/2026</div>
+                <div class="doc-sub">20 Okt 2026</div>
+              </td>
+              <td>
+                <div><strong>Kesiswaan &amp; Ijazah</strong></div>
+                <div class="doc-sub">Kode 420 · 20 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Sertifikat Penetapan Akreditasi Sekolah Peringkat Unggul (A) Periode 2026–2031</div>
+                <div class="doc-sub">Dari: Badan Akreditasi Nasional PDM · Sifat: Rahasia</div>
+              </td>
+              <td>Tata Usaha Umum</td>
+              <td>
+                <div>Brankas Arsip Vital · Laci 1 · Sertifikat Resmi</div>
+                <div class="mono doc-sub">agd-2026-0136-sertifikat-akreditasi-unggul.pdf</div>
+              </td>
+              <td><span class="status-text st-permanent">Terarsip Permanen</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-7" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr data-category="Surat Keluar" data-unit="Tata Usaha Umum">
+              <td>
+                <div class="mono"><strong>AGD/2026/0135</strong></div>
+                <div class="mono doc-sub">421.7/102/SMKN8/XII/2026</div>
+                <div class="doc-sub">10 Des 2026</div>
+              </td>
+              <td>
+                <div><strong>Surat Keluar</strong></div>
+                <div class="doc-sub">Kode 005 · 5 Thn</div>
+              </td>
+              <td>
+                <div class="doc-subject">Surat Edaran Pemberitahuan Pengambilan Rapor Semester Ganjil &amp; Jadwal Libur Sekolah</div>
+                <div class="doc-sub">Tujuan: Orang Tua / Wali Murid Kelas X, XI, dan XII · Sifat: Biasa</div>
+              </td>
+              <td>Tata Usaha Umum</td>
+              <td>
+                <div>Lemari A · Rak 3 · Odner Surat Keluar</div>
+                <div class="mono doc-sub">agd-2026-0135-surat-keluar-pengambilan-rapor.pdf</div>
+              </td>
+              <td><span class="status-text st-process">Dalam Proses</span></td>
+              <td class="no-print">
+                <a href="/contoh-berkas.html#doc-8" class="btn-outline-dark">Lihat Surat</a>
+              </td>
+            </tr>
+
+            <tr id="empty-row" class="empty-row">
+              <td colspan="7">Tidak ada arsip yang cocok dengan pencarian atau filter yang dipilih.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Classifications / JRA Index -->
+    <section id="klasifikasi-jra" class="card">
+      <div class="card-header">
+        <div>
+          <h3>Indeks Kode Klasifikasi &amp; Jadwal Retensi Arsip (JRA)</h3>
+          <p>Acuan pengkodean surat, masa simpan aktif/inaktif, serta nasib akhir dokumen.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Kategori Klasifikasi</th>
+              <th>Aktif</th>
+              <th>Inaktif</th>
+              <th>Nasib Akhir</th>
+              <th>Cakupan Dokumen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>005</strong></td>
+              <td><strong>Undangan &amp; Persuratan Umum</strong></td>
+              <td>2 Thn</td>
+              <td>3 Thn</td>
+              <td>Musnah</td>
+              <td>Surat undangan rapat dinas, edaran kegiatan, pemberitahuan eksternal, dan korespondensi rutin sekolah.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>020</strong></td>
+              <td><strong>Sarana Prasarana &amp; Inventaris</strong></td>
+              <td>5 Thn</td>
+              <td>5 Thn</td>
+              <td>Dinilai Kembali</td>
+              <td>Berita acara serah terima barang (BAST), kartu inventaris ruangan, pengadaan alat lab, dan penghapusan aset.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>420</strong></td>
+              <td><strong>Kebijakan &amp; Akreditasi Lembaga</strong></td>
+              <td>5 Thn</td>
+              <td>10 Thn</td>
+              <td>Permanen</td>
+              <td>SK Kepala Sekolah strategis, sertifikat akreditasi BAN-S/M, perjanjian kerja sama (MoU), dan dokumen legalitas.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>421</strong></td>
+              <td><strong>Kurikulum, Kesiswaan &amp; Ijazah</strong></td>
+              <td>5 Thn</td>
+              <td>15 Thn</td>
+              <td>Permanen</td>
+              <td>Buku induk siswa, fotokopi ijazah &amp; SKL terlegalisir, surat pindah/mutasi siswa, dan kalender akademik.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>800</strong></td>
+              <td><strong>Kepegawaian &amp; GTK</strong></td>
+              <td>5 Thn</td>
+              <td>10 Thn</td>
+              <td>Permanen</td>
+              <td>SK pengangkatan guru &amp; tenaga kependidikan, kenaikan pangkat, SK pembagian tugas mengajar, dan cuti pegawai.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>900</strong></td>
+              <td><strong>Keuangan &amp; Laporan BOS</strong></td>
+              <td>5 Thn</td>
+              <td>5 Thn</td>
+              <td>Dinilai Kembali</td>
+              <td>RKAS, laporan pertanggungjawaban (SPJ) Dana BOS, bukti setor pajak, dan berita acara pemeriksaan kas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Unit Routing Guide -->
+    <section id="panduan-unit" class="card">
+      <div class="card-header">
+        <div>
+          <h3>Panduan Penyaluran Unit Pengolah Internal</h3>
+          <p>Pegangan bagi staf Tata Usaha agar setiap surat masuk/keluar diarahkan ke unit yang tepat.</p>
+        </div>
+      </div>
+      <div class="unit-grid">
+        <div class="unit-item">
+          <h4>Tata Usaha Umum</h4>
+          <p>Surat edaran umum sekolah, undangan dinas eksternal, sertifikat akreditasi lembaga, dan legalisasi umum.</p>
+        </div>
+        <div class="unit-item">
+          <h4>Wakil Kepala Kurikulum</h4>
+          <p>Juknis ujian/Asesmen Nasional, jadwal pembelajaran, pemutakhiran Dapodik akademik, dan pembagian roster.</p>
+        </div>
+        <div class="unit-item">
+          <h4>Wakil Kepala Kesiswaan</h4>
+          <p>Undangan lomba siswa (LKS/O2SN), surat mutasi/pindah siswa, pembinaan OSIS/ekstrakurikuler, dan beasiswa/PIP.</p>
+        </div>
+        <div class="unit-item">
+          <h4>Wakil Kepala Sarpras</h4>
+          <p>Berita Acara Serah Terima (BAST) barang, pengadaan komputer/alat praktik, pemeliharaan gedung, dan KIB aset.</p>
+        </div>
+        <div class="unit-item">
+          <h4>Bendahara BOS &amp; Komite</h4>
+          <p>Laporan SPJ Dana BOSP, RKAS, tagihan/kuitansi belanja sekolah, bukti pajak, dan dana komite.</p>
+        </div>
+        <div class="unit-item">
+          <h4>Kepegawaian &amp; GTK</h4>
+          <p>SK Pembagian Tugas Mengajar, SK pengangkatan/mutasi GTK, kenaikan pangkat, cuti pegawai, dan E-Kinerja ASN.</p>
+        </div>
+        <div class="unit-item">
+          <h4>Bimbingan Konseling</h4>
+          <p>Surat panggilan orang tua/wali konseling, rekomendasi studi lanjut/beasiswa, dan penelusuran lulusan (BKK).</p>
+        </div>
+        <div class="unit-item">
+          <h4>Perpustakaan &amp; Laboratorium</h4>
+          <p>Pengadaan buku ajar perpustakaan, jadwal praktikum bengkel/lab kejuruan, dan kalibrasi alat praktik.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="info-footer">
+      <strong>ArsipTU · SMK Negeri 8 Padjajaran</strong> — Jl. Padjajaran Raya No. 88, Kota Bandung 40174 · Telp. (022) 601-4820 · tu@smkn8padjajaran.sch.id
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var categorySelect = document.getElementById('category-filter');
+      var unitSelect = document.getElementById('unit-filter');
+      var countEl = document.getElementById('visible-count');
+      var emptyRow = document.getElementById('empty-row');
+      var rows = Array.prototype.slice.call(
+        document.querySelectorAll('#archive-table tbody tr[data-category]')
+      );
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var cat = categorySelect.value;
+        var unit = unitSelect.value;
+        var visible = 0;
+
+        rows.forEach(function (row) {
+          var rowCat = row.getAttribute('data-category') || '';
+          var rowUnit = row.getAttribute('data-unit') || '';
+          var text = (row.textContent || '').toLowerCase();
+
+          var matchCat = cat === 'all' || rowCat === cat;
+          var matchUnit = unit === 'all' || rowUnit === unit;
+          var matchQuery = !q || text.indexOf(q) !== -1;
+
+          var show = matchCat && matchUnit && matchQuery;
+          row.classList.toggle('is-hidden', !show);
+          if (show) visible++;
+        });
+
+        countEl.textContent = 'Menampilkan ' + visible + ' dari ' + rows.length + ' arsip';
+        emptyRow.classList.toggle('is-visible', visible === 0);
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      categorySelect.addEventListener('change', applyFilters);
+      unitSelect.addEventListener('change', applyFilters);
+    })();
+  </script>
+</body>
+</html>

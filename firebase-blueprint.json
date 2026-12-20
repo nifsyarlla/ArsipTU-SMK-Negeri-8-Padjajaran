@@ -1,0 +1,582 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authorized staff or administrator user account with granular module permissions",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "operator", "viewer"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "permissions": {
+          "type": "object",
+          "description": "Granular module permission flags"
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "unit", "role", "active", "permissions", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Marker document designating an active administrator UID",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "AccessInvite": {
+      "title": "AccessInvite",
+      "description": "Admin-managed allowlist entry authorizing a Google email with assigned role and permissions",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "operator", "viewer"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "permissions": {
+          "type": "object"
+        },
+        "invitedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "email", "name", "unit", "role", "active", "permissions", "invitedByUid", "createdAt", "updatedAt"]
+    },
+    "AccessRequest": {
+      "title": "AccessRequest",
+      "description": "Self-submitted access request from a verified Google user awaiting Admin approval",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "unit", "note", "status", "createdAt", "updatedAt"]
+    },
+    "ArchiveDocument": {
+      "title": "ArchiveDocument",
+      "description": "Educational administration archive record including metadata, disposition trail, and attachment refs",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "agendaNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "letterNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["surat_masuk", "surat_keluar", "kepegawaian", "keuangan", "kesiswaan", "sarpras"]
+        },
+        "classificationCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "senderOrRecipient": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "documentDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "archivedDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["Biasa", "Penting", "Segera", "Rahasia"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Menunggu Disposisi", "Dalam Proses", "Selesai", "Terarsip Permanen"]
+        },
+        "physicalLocation": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "unitPengolah": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "retentionYears": {
+          "type": "number"
+        },
+        "dispositions": {
+          "type": "array",
+          "description": "Bounded disposition history list (max 50)"
+        },
+        "attachments": {
+          "type": "array",
+          "description": "Bounded attachment metadata list (max 20)"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "agendaNumber",
+        "letterNumber",
+        "category",
+        "classificationCode",
+        "subject",
+        "senderOrRecipient",
+        "documentDate",
+        "archivedDate",
+        "academicYear",
+        "urgency",
+        "status",
+        "physicalLocation",
+        "unitPengolah",
+        "summary",
+        "retentionYears",
+        "dispositions",
+        "attachments",
+        "createdBy",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassificationCode": {
+      "title": "ClassificationCode",
+      "description": "Archive classification and retention schedule (JRA) entry",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "activeYears": {
+          "type": "number"
+        },
+        "inactiveYears": {
+          "type": "number"
+        },
+        "finalAction": {
+          "type": "string",
+          "enum": ["Permanen", "Musnah", "Dinilai Kembali"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "title", "activeYears", "inactiveYears", "finalAction", "description", "updatedAt"]
+    },
+    "InstitutionSettings": {
+      "title": "InstitutionSettings",
+      "description": "School letterhead and signatory profile settings",
+      "type": "object",
+      "properties": {
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "npsn": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "principalName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "principalNip": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "headOfTuName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "headOfTuNip": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["schoolName", "npsn", "address", "phone", "email", "principalName", "principalNip", "headOfTuName", "headOfTuNip", "updatedAt"]
+    },
+    "AttachmentFile": {
+      "title": "AttachmentFile",
+      "description": "Uploaded file payload stored as bounded base64 dataUrl under 1MB",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 980000
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "mimeType", "sizeBytes", "dataUrl", "uploadedByUid", "createdAt"]
+    },
+    "AccessLog": {
+      "title": "AccessLog",
+      "description": "Immutable audit trail of login and administrative archive actions",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "actorEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "actorUid", "actorName", "actorEmail", "action", "detail", "timestamp"]
+    },
+    "UnitNotification": {
+      "title": "UnitNotification",
+      "description": "Real-time unit routing and disposition notification for school staff units",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "documentId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "agendaNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "targetUnit": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "instruction": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["Biasa", "Penting", "Segera", "Rahasia"]
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "readByUids": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "documentId",
+        "agendaNumber",
+        "subject",
+        "targetUnit",
+        "instruction",
+        "urgency",
+        "createdBy",
+        "createdByUid",
+        "readByUids",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and module permissions"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role lookup documents"
+    },
+    "/access_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/AccessInvite" },
+      "description": "Pre-authorized user email invites created by Admins"
+    },
+    "/access_requests/{userId}": {
+      "schema": { "$ref": "#/entities/AccessRequest" },
+      "description": "Pending access requests from authenticated Google users"
+    },
+    "/archives/{archiveId}": {
+      "schema": { "$ref": "#/entities/ArchiveDocument" },
+      "description": "Tata Usaha archive documents"
+    },
+    "/classifications/{code}": {
+      "schema": { "$ref": "#/entities/ClassificationCode" },
+      "description": "JRA classification codes"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/InstitutionSettings" },
+      "description": "Institution letterhead and signatory settings"
+    },
+    "/attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/AttachmentFile" },
+      "description": "Digital document attachment payloads"
+    },
+    "/access_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AccessLog" },
+      "description": "Immutable activity audit log"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UnitNotification" },
+      "description": "Real-time unit disposition notifications"
+    }
+  }
+}

@@ -1,0 +1,499 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isPrimaryBootstrapAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'nurnifsya@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryBootstrapAdmin() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function userDocExists() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isAdmin() || (
+        userDocExists() &&
+        getUserDoc().data.active == true
+      );
+    }
+
+    function hasPermission(permName) {
+      return isAdmin() || (
+        isActiveUser() &&
+        getUserDoc().data.permissions[permName] == true
+      );
+    }
+
+    function isValidPermissionsMap(perms) {
+      return perms is map &&
+        perms.keys().hasAll([
+          'canViewArchives',
+          'canCreateEditArchives',
+          'canDeleteArchives',
+          'canManageDispositions',
+          'canManageClassifications',
+          'canManageSettings',
+          'canExportData'
+        ]) &&
+        perms.keys().hasOnly([
+          'canViewArchives',
+          'canCreateEditArchives',
+          'canDeleteArchives',
+          'canManageDispositions',
+          'canManageClassifications',
+          'canManageSettings',
+          'canExportData'
+        ]) &&
+        perms.canViewArchives is bool &&
+        perms.canCreateEditArchives is bool &&
+        perms.canDeleteArchives is bool &&
+        perms.canManageDispositions is bool &&
+        perms.canManageClassifications is bool &&
+        perms.canManageSettings is bool &&
+        perms.canExportData is bool;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'unit', 'role', 'active', 'permissions', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'username', 'name', 'email', 'unit', 'role', 'active', 'permissions', 'inviteId', 'createdAt', 'updatedAt', 'lastLoginAt'
+        ]) &&
+        isValidId(data.uid) &&
+        (!('username' in data) || (data.username is string && data.username.size() <= 60)) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 80 &&
+        data.role in ['admin', 'operator', 'viewer'] &&
+        data.active is bool &&
+        isValidPermissionsMap(data.permissions) &&
+        (!('inviteId' in data) || isValidId(data.inviteId)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (!('lastLoginAt' in data) || data.lastLoginAt is timestamp);
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedBy', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedBy', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        isValidId(data.grantedBy) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAccessInvite(data) {
+      return data.keys().hasAll([
+          'id', 'email', 'name', 'unit', 'role', 'active', 'permissions', 'invitedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'email', 'name', 'unit', 'role', 'active', 'permissions', 'invitedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 80 &&
+        data.role in ['admin', 'operator', 'viewer'] &&
+        data.active is bool &&
+        isValidPermissionsMap(data.permissions) &&
+        isValidId(data.invitedByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAccessRequest(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'unit', 'note', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'email', 'unit', 'note', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 80 &&
+        data.note is string && data.note.size() <= 300 &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidArchiveDocument(data) {
+      return data.keys().hasAll([
+          'id', 'agendaNumber', 'letterNumber', 'category', 'classificationCode',
+          'subject', 'senderOrRecipient', 'documentDate', 'archivedDate',
+          'academicYear', 'urgency', 'status', 'physicalLocation', 'unitPengolah',
+          'summary', 'retentionYears', 'dispositions', 'attachments',
+          'createdBy', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agendaNumber', 'letterNumber', 'category', 'classificationCode',
+          'subject', 'senderOrRecipient', 'documentDate', 'archivedDate',
+          'academicYear', 'urgency', 'status', 'physicalLocation', 'unitPengolah',
+          'summary', 'retentionYears', 'dispositions', 'attachments',
+          'createdBy', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.agendaNumber is string && data.agendaNumber.size() >= 1 && data.agendaNumber.size() <= 60 &&
+        data.letterNumber is string && data.letterNumber.size() >= 1 && data.letterNumber.size() <= 100 &&
+        data.category in ['surat_masuk', 'surat_keluar', 'kepegawaian', 'keuangan', 'kesiswaan', 'sarpras'] &&
+        data.classificationCode is string && data.classificationCode.size() >= 1 && data.classificationCode.size() <= 20 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 300 &&
+        data.senderOrRecipient is string && data.senderOrRecipient.size() >= 1 && data.senderOrRecipient.size() <= 150 &&
+        data.documentDate is string && data.documentDate.size() <= 20 &&
+        data.archivedDate is string && data.archivedDate.size() <= 20 &&
+        data.academicYear is string && data.academicYear.size() <= 20 &&
+        data.urgency in ['Biasa', 'Penting', 'Segera', 'Rahasia'] &&
+        data.status in ['Menunggu Disposisi', 'Dalam Proses', 'Selesai', 'Terarsip Permanen'] &&
+        data.physicalLocation is string && data.physicalLocation.size() <= 160 &&
+        data.unitPengolah is string && data.unitPengolah.size() <= 100 &&
+        data.summary is string && data.summary.size() <= 2000 &&
+        (data.retentionYears is int || data.retentionYears is float) &&
+        data.retentionYears >= 1 && data.retentionYears <= 99 &&
+        data.dispositions is list && data.dispositions.size() <= 50 &&
+        (data.dispositions.size() == 0 || data.dispositions[0] is map) &&
+        data.attachments is list && data.attachments.size() <= 20 &&
+        (data.attachments.size() == 0 || data.attachments[0] is map) &&
+        data.createdBy is string && data.createdBy.size() <= 100 &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClassificationCode(data) {
+      return data.keys().hasAll(['code', 'title', 'activeYears', 'inactiveYears', 'finalAction', 'description', 'updatedAt']) &&
+        data.keys().hasOnly(['code', 'title', 'activeYears', 'inactiveYears', 'finalAction', 'description', 'updatedAt']) &&
+        isValidId(data.code) && data.code.size() <= 20 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 150 &&
+        (data.activeYears is int || data.activeYears is float) && data.activeYears >= 1 && data.activeYears <= 99 &&
+        (data.inactiveYears is int || data.inactiveYears is float) && data.inactiveYears >= 0 && data.inactiveYears <= 99 &&
+        data.finalAction in ['Permanen', 'Musnah', 'Dinilai Kembali'] &&
+        data.description is string && data.description.size() <= 500 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInstitutionSettings(data) {
+      return data.keys().hasAll([
+          'schoolName', 'npsn', 'address', 'phone', 'email',
+          'principalName', 'principalNip', 'headOfTuName', 'headOfTuNip', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'schoolName', 'npsn', 'address', 'phone', 'email',
+          'principalName', 'principalNip', 'headOfTuName', 'headOfTuNip', 'updatedAt'
+        ]) &&
+        data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 160 &&
+        data.npsn is string && data.npsn.size() <= 30 &&
+        data.address is string && data.address.size() <= 250 &&
+        data.phone is string && data.phone.size() <= 50 &&
+        data.email is string && data.email.size() <= 120 &&
+        data.principalName is string && data.principalName.size() <= 120 &&
+        data.principalNip is string && data.principalNip.size() <= 60 &&
+        data.headOfTuName is string && data.headOfTuName.size() <= 120 &&
+        data.headOfTuNip is string && data.headOfTuNip.size() <= 60 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAttachmentFile(data) {
+      return data.keys().hasAll(['id', 'name', 'mimeType', 'sizeBytes', 'dataUrl', 'uploadedByUid', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'name', 'mimeType', 'sizeBytes', 'dataUrl', 'uploadedByUid', 'createdAt']) &&
+        isValidId(data.id) && data.id.size() <= 80 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 120 &&
+        (data.sizeBytes is int || data.sizeBytes is float) && data.sizeBytes >= 0 && data.sizeBytes <= 750000 &&
+        data.dataUrl is string && data.dataUrl.size() <= 980000 &&
+        isValidId(data.uploadedByUid) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAccessLog(data) {
+      return data.keys().hasAll(['id', 'actorUid', 'actorName', 'actorEmail', 'action', 'detail', 'timestamp']) &&
+        data.keys().hasOnly(['id', 'actorUid', 'actorName', 'actorEmail', 'action', 'detail', 'timestamp']) &&
+        isValidId(data.id) && data.id.size() <= 80 &&
+        isValidId(data.actorUid) &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 100 &&
+        data.actorEmail is string && data.actorEmail.size() <= 120 &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 80 &&
+        data.detail is string && data.detail.size() <= 400 &&
+        data.timestamp is timestamp;
+    }
+
+    function isValidUnitNotification(data) {
+      return data.keys().hasAll([
+          'id', 'documentId', 'agendaNumber', 'subject', 'targetUnit',
+          'instruction', 'urgency', 'createdBy', 'createdByUid', 'readByUids', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'documentId', 'agendaNumber', 'subject', 'targetUnit',
+          'instruction', 'deadline', 'urgency', 'createdBy', 'createdByUid', 'readByUids', 'createdAt'
+        ]) &&
+        isValidId(data.id) && data.id.size() <= 80 &&
+        isValidId(data.documentId) && data.documentId.size() <= 80 &&
+        data.agendaNumber is string && data.agendaNumber.size() >= 1 && data.agendaNumber.size() <= 60 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 300 &&
+        data.targetUnit is string && data.targetUnit.size() >= 1 && data.targetUnit.size() <= 100 &&
+        data.instruction is string && data.instruction.size() >= 1 && data.instruction.size() <= 200 &&
+        (!('deadline' in data) || (data.deadline is string && data.deadline.size() <= 20)) &&
+        data.urgency in ['Biasa', 'Penting', 'Segera', 'Rahasia'] &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 100 &&
+        isValidId(data.createdByUid) &&
+        data.readByUids is list && data.readByUids.size() <= 100 &&
+        (data.readByUids.size() == 0 || data.readByUids[0] is string) &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Users (PII Protected)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) && isSignedIn() && isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            isPrimaryBootstrapAdmin() &&
+            incoming().role == 'admin' &&
+            incoming().active == true
+          ) ||
+          (
+            isVerifiedUser() &&
+            isOwner(userId) &&
+            'inviteId' in incoming() &&
+            exists(/databases/$(database)/documents/access_invites/$(incoming().inviteId)) &&
+            get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.email == request.auth.token.email &&
+            get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.active == true &&
+            incoming().email == request.auth.token.email &&
+            incoming().role == get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.role &&
+            incoming().active == true &&
+            incoming().permissions == get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.permissions
+          )
+        );
+
+      allow update: if isValidId(userId) && isSignedIn() && isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['username', 'name', 'unit', 'role', 'active', 'permissions', 'updatedAt', 'lastLoginAt'])
+          ) ||
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['lastLoginAt', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin() && userId != request.auth.uid;
+    }
+
+    // 2. Admins Marker Collection
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isSignedIn() && isValidAdminMarker(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time && (
+          isAdmin() ||
+          (isOwner(userId) && isPrimaryBootstrapAdmin() && incoming().grantedBy == request.auth.uid)
+        );
+      allow update: if false;
+      allow delete: if isValidId(userId) && isAdmin() && userId != request.auth.uid;
+    }
+
+    // 3. Access Invites (Admin-managed allowlist)
+    match /access_invites/{inviteId} {
+      allow get: if isValidId(inviteId) && isVerifiedUser() && (
+        isAdmin() || existing().email == request.auth.token.email
+      );
+      allow list: if isVerifiedUser() && (
+        isAdmin() || existing().email == request.auth.token.email
+      );
+      allow create: if isValidId(inviteId) && isAdmin() && isValidAccessInvite(incoming()) &&
+        incoming().id == inviteId &&
+        incoming().invitedByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(inviteId) && isAdmin() && isValidAccessInvite(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'unit', 'role', 'active', 'permissions', 'updatedAt']);
+      allow delete: if isValidId(inviteId) && isAdmin();
+    }
+
+    // 4. Access Requests
+    match /access_requests/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerifiedUser() && isOwner(userId) && isValidAccessRequest(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isAdmin() && isValidAccessRequest(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 5. Archive Documents
+    match /archives/{archiveId} {
+      allow get: if isValidId(archiveId) && hasPermission('canViewArchives');
+      allow list: if hasPermission('canViewArchives');
+      allow create: if isValidId(archiveId) && hasPermission('canCreateEditArchives') &&
+        isValidArchiveDocument(incoming()) &&
+        incoming().id == archiveId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(archiveId) && isActiveUser() &&
+        isValidArchiveDocument(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            hasPermission('canCreateEditArchives') &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'agendaNumber', 'letterNumber', 'category', 'classificationCode',
+              'subject', 'senderOrRecipient', 'documentDate', 'archivedDate',
+              'academicYear', 'urgency', 'status', 'physicalLocation', 'unitPengolah',
+              'summary', 'retentionYears', 'dispositions', 'attachments', 'createdBy', 'updatedAt'
+            ])
+          ) ||
+          (
+            hasPermission('canManageDispositions') &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['dispositions', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(archiveId) && hasPermission('canDeleteArchives');
+    }
+
+    // 6. Classifications (JRA)
+    match /classifications/{code} {
+      allow get: if isValidId(code) && isActiveUser();
+      allow list: if isActiveUser();
+      allow create: if isValidId(code) && hasPermission('canManageClassifications') &&
+        isValidClassificationCode(incoming()) &&
+        incoming().code == code &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(code) && hasPermission('canManageClassifications') &&
+        isValidClassificationCode(incoming()) &&
+        incoming().code == existing().code &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'activeYears', 'inactiveYears', 'finalAction', 'description', 'updatedAt'
+        ]);
+      allow delete: if isValidId(code) && hasPermission('canManageClassifications');
+    }
+
+    // 7. Institution Settings
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isActiveUser();
+      allow list: if isActiveUser();
+      allow create: if isValidId(settingId) && hasPermission('canManageSettings') &&
+        isValidInstitutionSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && hasPermission('canManageSettings') &&
+        isValidInstitutionSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'schoolName', 'npsn', 'address', 'phone', 'email',
+          'principalName', 'principalNip', 'headOfTuName', 'headOfTuNip', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // 8. Attachment Payloads
+    match /attachments/{attachmentId} {
+      allow get: if isValidId(attachmentId) && hasPermission('canViewArchives');
+      allow list: if false;
+      allow create: if isValidId(attachmentId) && hasPermission('canCreateEditArchives') &&
+        isValidAttachmentFile(incoming()) &&
+        incoming().id == attachmentId &&
+        incoming().uploadedByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(attachmentId) && (hasPermission('canCreateEditArchives') || hasPermission('canDeleteArchives'));
+    }
+
+    // 9. Access & Audit Logs
+    match /access_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isActiveUser() && isValidAccessLog(incoming()) &&
+        incoming().id == logId &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().timestamp == request.time;
+      allow update, delete: if false;
+    }
+
+    // 10. Real-Time Unit & Disposition Notifications
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && isActiveUser();
+      allow list: if isActiveUser();
+      allow create: if isValidId(notificationId) &&
+        (hasPermission('canCreateEditArchives') || hasPermission('canManageDispositions')) &&
+        isValidUnitNotification(incoming()) &&
+        incoming().id == notificationId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(notificationId) && isActiveUser() &&
+        isValidUnitNotification(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().documentId == existing().documentId &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['readByUids']) &&
+        incoming().readByUids.hasAll(existing().readByUids);
+      allow delete: if isValidId(notificationId) && (isAdmin() || hasPermission('canDeleteArchives'));
+    }
+  }
+}

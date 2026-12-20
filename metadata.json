@@ -1,0 +1,6 @@
+{
+  "name": "ArsipTU — Sistem Arsip Tata Usaha Lembaga Pendidikan",
+  "description": "Sistem pengelolaan arsip surat masuk, surat keluar, SK kepegawaian, keuangan BOS, dan lembar disposisi digital untuk bagian Tata Usaha lembaga pendidikan.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
